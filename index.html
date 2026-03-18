@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmileCare Dental | Best Dentist in Jammu | Book Online</title>
+  <!-- SEO meta tags -->
+  <meta name="description" content="Experience gentle, modern dental care at SmileCare Dental in Jammu. Book your appointment online or call now. 500+ 5-star reviews.">
+  <meta name="keywords" content="dental clinic Jammu, best dentist Jammu, teeth whitening, implants, emergency dentist, Jammu">
+  <!-- Open Graph -->
+  <meta property="og:title" content="SmileCare Dental - Your Trusted Dentist in Jammu">
+  <meta property="og:description" content="Book your appointment online. Same-day emergency slots available.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200">
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* RESET & VARIABLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --primary: #0077B6;
+      --primary-dark: #005f92;
+      --accent: #FF6B35;
+      --bg-light: #F8FAFC;
+      --text-dark: #1A1A2E;
+      --text-muted: #6B7280;
+      --white: #FFFFFF;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --radius: 1rem;
+      --transition: all 0.3s ease;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+      /* Add padding bottom so fixed button doesn't cover content */
+      padding-bottom: 90px;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      text-align: center;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 6px -2px rgba(0,119,182,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+    /* NAVBAR (sticky, so Book Now button is always visible at top) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+      padding: 0.8rem 0;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .nav-cta {
+      background: var(--primary);
+      color: white !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    /* HERO - COVER PHOTO */
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200') no-repeat center center/cover;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      margin-bottom: 1rem;
+      color: white;
+    }
+    .hero p {
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .trust-badges {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.9);
+    }
+    .trust-badges i {
+      color: gold;
+      margin-right: 0.3rem;
+    }
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .icon-card {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .icon-card:hover {
+      transform: translateY(-5px);
+    }
+    .icon-card i {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: scale(1.02);
+      border-left: 5px solid var(--primary);
+    }
+    .service-card i {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .icon-general { color: #0077B6; }
+    .icon-cosmetic { color: #D45D79; }
+    .icon-implant { color: #2EC4B6; }
+    .icon-ortho { color: #9B5DE5; }
+    .icon-whitening { color: #F4D03F; }
+    .icon-emergency { color: #E76F51; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-size: 2.5rem;
+    }
+    /* Modals (service modals and popup) */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 90%;
+      padding: 2rem;
+      border-radius: var(--radius);
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    /* Popup form */
+    .popup-form input {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.8rem 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .popup-form button {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .popup-form button:hover {
+      background: var(--primary-dark);
+    }
+    /* before/after slider */
+    .compare-slider {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: var(--radius);
+      user-select: none;
+    }
+    .compare-img {
+      display: block;
+      width: 100%;
+    }
+    .img-after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      background: white;
+      border-left: 2px solid var(--primary);
+      border-right: 2px solid var(--primary);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      z-index: 10;
+    }
+    /* Testimonial vertical */
+    .testimonial-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .testimonial-card-vertical {
+      background: white;
+      padding: 1.8rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+    .stars i {
+      color: gold;
+      margin-right: 2px;
+    }
+    .reviewer {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    /* FAQ */
+    .faq-item {
+      background: white;
+      margin-bottom: 1rem;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 1.2rem;
+      background: #f1f5f9;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      transition: max-height 0.3s ease;
+      background: white;
+      overflow: hidden;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 1.2rem;
+    }
+    /* footer */
+    .footer {
+      background: #1e293b;
+      color: white;
+      padding: 3rem 0;
+      margin-top: 4rem;
+    }
+    /* Fixed bottom Book Now button (non-floating, always visible) */
+    .fixed-bottom-book {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+      padding: 12px 16px;
+      text-align: center;
+      z-index: 1001;
+      border-top: 2px solid var(--primary);
+    }
+    .fixed-bottom-book .btn {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 1.3rem;
+      padding: 1rem;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,119,182,0.3);
+    }
+    .fixed-bottom-book .btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+    /* whatsapp float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 90px;  /* above fixed bottom button */
+      right: 20px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.2rem; }
+      .fixed-bottom-book .btn {
+        font-size: 1.1rem;
+        padding: 0.8rem;
+      }
+      body {
+        padding-bottom: 80px;
+      }
+      .whatsapp-float {
+        bottom: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navbar (Book Now button always visible at top) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">🦷 SmileCare</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+        <!-- Book Now trigger (popup) -->
+        <a href="#" class="nav-cta book-now-popup-trigger">Book now</a>
+      </div>
+      <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Cover Photo -->
+  <section id="home" class="hero">
+    <div class="container" data-aos="fade-up">
+      <h1>Your Smile Deserves the Best Care</h1>
+      <p>Trusted dental care for the whole family — gentle, modern, and affordable.</p>
+      <div class="cta-group">
+        <!-- Book Now trigger (popup) -->
+        <a href="#" class="btn btn-primary book-now-popup-trigger">📅 Book an Appointment →</a>
+        <a href="tel:+15550001234" class="btn btn-outline">📞 Call Now</a>
+      </div>
+      <div class="trust-badges">
+        <span><i class="fas fa-star"></i> 500+ Happy Patients</span>
+        <span><i class="fas fa-award"></i> 15 Years Experience</span>
+        <span><i class="fas fa-check-circle"></i> Certified Specialists</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <div class="container">
+    <div class="card-grid">
+      <div class="icon-card"><i class="fas fa-tooth" style="color: #0077B6;"></i><h3>Advanced Equipment</h3><p>Digital X‑ray, intraoral cameras.</p></div>
+      <div class="icon-card"><i class="fas fa-smile" style="color: #2EC4B6;"></i><h3>Pain-Free Treatment</h3><p>Gentle anesthesia & sedation options.</p></div>
+      <div class="icon-card"><i class="fas fa-wallet" style="color: #FF6B35;"></i><h3>Affordable Pricing</h3><p>Insurance welcome & payment plans.</p></div>
+      <div class="icon-card"><i class="fas fa-clock" style="color: #9B5DE5;"></i><h3>Flexible Hours</h3><p>Evenings & Saturday, emergency care.</p></div>
+    </div>
+  </div>
+
+  <!-- Services Overview with colorful icons -->
+  <section id="services" class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="card-grid">
+      <div class="service-card" data-modal="modal1"><i class="fas fa-teeth icon-general"></i><h3>General Dentistry</h3><p>Cleanings, fillings, exams</p><small>click for details</small></div>
+      <div class="service-card" data-modal="modal2"><i class="fas fa-smile-beam icon-cosmetic"></i><h3>Cosmetic</h3><p>Veneers, bonding, smile design</p></div>
+      <div class="service-card" data-modal="modal3"><i class="fas fa-teeth-open icon-implant"></i><h3>Implants</h3><p>Permanent tooth replacement</p></div>
+      <div class="service-card" data-modal="modal4"><i class="fas fa-braces icon-ortho"></i><h3>Orthodontics</h3><p>Braces & Invisalign</p></div>
+      <div class="service-card" data-modal="modal5"><i class="fas fa-tint icon-whitening"></i><h3>Teeth Whitening</h3><p>In-office or take-home</p></div>
+      <div class="service-card" data-modal="modal6"><i class="fas fa-ambulance icon-emergency"></i><h3>Emergency</h3><p>Same-day pain relief</p></div>
+    </div>
+  </section>
+
+  <!-- Modals for services (each has a "Book this service" button with popup trigger) -->
+  <div id="modal1" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>General Dentistry</h2><p>Regular check‑ups, fillings, and preventive care. Recommended every 6 months. Insurance accepted.</p><a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+  <div id="modal2" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Cosmetic Dentistry</h2><p>Transform your smile with veneers, composite bonding, and smile makeovers. Consultation included.</p><a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+  <div id="modal3" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Dental Implants</h2><p>Single or full mouth implants. Titanium posts with natural crowns. Free CT scan with booking.</p><a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+  <div id="modal4" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Orthodontics</h2><p>Metal braces, ceramic, or Invisalign. Payment plans available.</p><a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+  <div id="modal5" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Teeth Whitening</h2><p>Zoom! in-office whitening or custom trays. Get 6 shades whiter.</p><a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+  <div id="modal6" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><h2>Emergency Dentistry</h2><p>Broken tooth, abscess, or severe pain. Same-day appointments. Call us now.</p><a href="#" class="btn btn-outline">Call emergency</a> <a href="#" class="btn btn-primary book-now-popup-trigger">Book this service</a></div></div>
+
+  <!-- About Section (doctors) -->
+  <section id="about" class="container">
+    <h2 class="section-title">Meet Our Specialists</h2>
+    <div class="card-grid">
+      <div class="icon-card"><img src="https://randomuser.me/api/portraits/women/68.jpg" style="width:100px; border-radius:50%;"><h3>Dr. Sarah Lee</h3><p>DDS, Prosthodontics • 12 years</p></div>
+      <div class="icon-card"><img src="https://randomuser.me/api/portraits/men/75.jpg" style="width:100px; border-radius:50%;"><h3>Dr. James Chen</h3><p>DMD, Orthodontics • 15 years</p></div>
+      <div class="icon-card"><img src="https://randomuser.me/api/portraits/women/44.jpg" style="width:100px; border-radius:50%;"><h3>Dr. Maria Garcia</h3><p>DDS, Implant surgery • 10 years</p></div>
+    </div>
+  </section>
+
+  <!-- Before & After Gallery -->
+  <section id="gallery" class="container">
+    <h2 class="section-title">Real Results</h2>
+    <div class="compare-slider" id="compare1">
+      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600" class="compare-img" alt="Before">
+      <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=600" class="img-after" alt="After" id="afterImg">
+      <div class="slider-handle" id="sliderHandle"></div>
+    </div>
+    <p style="text-align:center; margin:1rem"><a href="#" class="btn btn-primary book-now-popup-trigger">Want results like these? Book today</a></p>
+  </section>
+
+  <!-- Jammu Testimonials - Vertical List -->
+  <section id="testimonials" class="container">
+    <h2 class="section-title">What Our Jammu Patients Say</h2>
+    <div class="testimonial-vertical">
+      <div class="testimonial-card-vertical"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Dr. Lee is amazing! My tooth extraction was painless and the staff is very friendly. Highly recommend SmileCare in Jammu."</p><div class="reviewer">— Rajesh Sharma, Jammu</div></div>
+      <div class="testimonial-card-vertical"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"I got my teeth whitening done here. The results are fantastic and the team made me feel comfortable throughout. Best dentist in Jammu!"</p><div class="reviewer">— Priya Gupta, Jammu</div></div>
+      <div class="testimonial-card-vertical"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Affordable and professional. My kids love coming here because the doctors are so gentle. Great experience."</p><div class="reviewer">— Anil Kumar, Jammu</div></div>
+      <div class="testimonial-card-vertical"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Had an emergency on a Sunday and they saw me right away. Saved me from a lot of pain. Thank you SmileCare!"</p><div class="reviewer">— Neha Sharma, Jammu</div></div>
+      <div class="testimonial-card-vertical"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"Very modern clinic with friendly staff. Dr. Chen explained everything before the root canal. No fear anymore!"</p><div class="reviewer">— Vikram Singh, Jammu</div></div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <div class="container" style="display:flex; justify-content:space-around; background:var(--primary); color:white; padding:2rem; border-radius:var(--radius); margin:3rem auto;">
+    <div><strong>500+</strong><br>Patients</div>
+    <div><strong>15+</strong><br>Years</div>
+    <div><strong>20+</strong><br>Services</div>
+    <div><strong>4.9★</strong><br>Rating</div>
+  </div>
+
+  <!-- FAQ Accordion -->
+  <section class="container">
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-item"><div class="faq-question">Do you accept walk-ins? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, but we recommend booking to avoid wait.</div></div>
+    <div class="faq-item"><div class="faq-question">Is treatment painful? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">We use numbing and sedation for comfort.</div></div>
+    <div class="faq-item"><div class="faq-question">What payment methods? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Cash, card, insurance, and payment plans.</div></div>
+  </section>
+
+  <!-- Contact & Map (Jammu) -->
+  <section id="contact" class="container">
+    <h2 class="section-title">Visit Us in Jammu</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3411.519882463209!2d74.872321314981!3d32.726513581001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391e84b4c5c5c5c5%3A0x123456789abcdef!2sJammu!5e0!3m2!1sen!2sin!4v1620000000000" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      <div><p><i class="fas fa-map-pin"></i> 123 Residency Road, Jammu</p><p><i class="fas fa-phone"></i> (555) 000-1234</p><p>Mon-Fri 9-7, Sat 10-3</p></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between;">
+      <div>© SmileCare Dental Jammu. All rights reserved.</div>
+      <div><a href="#" style="color:white; margin-right:1rem;">Privacy</a> | <a href="#" style="color:white; margin-left:1rem;">Terms</a></div>
+    </div>
+  </footer>
+
+  <!-- Fixed bottom Book Now button (always visible) -->
+  <div class="fixed-bottom-book">
+    <a href="#" class="btn book-now-popup-trigger">📅 Book Appointment Now</a>
+  </div>
+
+  <!-- WhatsApp Float (positioned above the fixed button) -->
+  <a href="https://wa.me/15550001234?text=Hi%2C%20I'd%20like%20to%20book%20an%20appointment%20at%20SmileCare%20Jammu" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- POPUP MODAL for Name & WhatsApp (opens WhatsApp directly) -->
+  <div id="popupModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closePopup">&times;</span>
+      <h2 style="margin-bottom:1rem;">Book an Appointment</h2>
+      <p style="margin-bottom:1rem;">Enter your details and we'll connect you with the dentist on WhatsApp.</p>
+      <form id="whatsappForm" class="popup-form">
+        <input type="text" id="popupName" placeholder="Your Name" required>
+        <input type="tel" id="popupWhatsapp" placeholder="WhatsApp Number (without country code)" pattern="[0-9]{10,}" title="Please enter at least 10 digits" required>
+        <button type="submit">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    // Service modals logic
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', e => {
+        const modalId = card.getAttribute('data-modal');
+        document.getElementById(modalId).classList.add('active');
+      });
+    });
+    document.querySelectorAll('.close-modal').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        btn.closest('.modal').classList.remove('active');
+      });
+    });
+
+    // Before/after slider
+    const slider = document.getElementById('sliderHandle');
+    const afterImg = document.getElementById('afterImg');
+    if (slider) {
+      let dragging = false;
+      slider.addEventListener('mousedown', () => dragging = true);
+      window.addEventListener('mouseup', () => dragging = false);
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const rect = slider.parentElement.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        x = Math.max(0, Math.min(x, rect.width));
+        const percent = (x / rect.width) * 100;
+        afterImg.style.clipPath = `polygon(0 0, ${percent}% 0, ${percent}% 100%, 0 100%)`;
+        slider.style.left = percent + '%';
+      });
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Mobile menu dummy
+    document.querySelector('.mobile-menu').addEventListener('click', () => {
+      alert('Mobile menu would open navigation (demo)');
+    });
+
+    // ---------- POPUP LOGIC (opens WhatsApp on submit) ----------
+    const popupModal = document.getElementById('popupModal');
+    const closePopup = document.getElementById('closePopup');
+    const popupForm = document.getElementById('whatsappForm');
+    const dentistNumber = '15550001234'; // same as floating button
+
+    // Function to open popup
+    function openPopup(e) {
+      e.preventDefault();
+      popupModal.classList.add('active');
+    }
+
+    // Attach to all elements with class 'book-now-popup-trigger' (including the new fixed button)
+    document.querySelectorAll('.book-now-popup-trigger').forEach(btn => {
+      btn.addEventListener('click', openPopup);
+    });
+
+    // Close popup when clicking X
+    closePopup.addEventListener('click', () => {
+      popupModal.classList.remove('active');
+    });
+
+    // Close popup if clicked outside modal content
+    popupModal.addEventListener('click', (e) => {
+      if (e.target === popupModal) {
+        popupModal.classList.remove('active');
+      }
+    });
+
+    // Handle form submission - open WhatsApp with details
+    popupForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('popupName').value.trim();
+      const whatsapp = document.getElementById('popupWhatsapp').value.trim();
+
+      if (name && whatsapp) {
+        // Create WhatsApp message
+        const message = `New appointment request from ${name}. WhatsApp number: ${whatsapp}`;
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/${dentistNumber}?text=${encodedMessage}`;
+        
+        // Open WhatsApp in a new tab
+        window.open(whatsappUrl, '_blank');
+        
+        // Close the popup
+        popupModal.classList.remove('active');
+        popupForm.reset();
+      } else {
+        alert('Please fill both fields.');
+      }
+    });
+  </script>
+  <!-- LocalBusiness Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "SmileCare Dental Jammu",
+    "address": { "@type": "PostalAddress", "streetAddress": "123 Residency Road", "addressLocality": "Jammu" },
+    "telephone": "+15550001234",
+    "openingHours": "Mo-Fr 09:00-19:00, Sa 10:00-15:00",
+    "priceRange": "$$"
+  }
+  </script>
+</body>
+</html>
